@@ -8,4 +8,5 @@
  * - Calculator: Expression evaluator (NEW)
  * - Todo: Task list manager (NEW)
  */
-export {};
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+export declare const getServer: () => Promise<McpServer>;

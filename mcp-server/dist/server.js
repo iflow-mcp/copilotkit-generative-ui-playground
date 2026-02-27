@@ -13,6 +13,7 @@ import express from "express";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { isInitializeRequest, } from "@modelcontextprotocol/sdk/types.js";
 import { InMemoryEventStore } from "@modelcontextprotocol/sdk/examples/shared/inMemoryEventStore.js";
 import cors from "cors";
@@ -64,7 +65,7 @@ const loadHtml = async (name) => {
     }
 };
 // Create the MCP server instance
-const getServer = async () => {
+export const getServer = async () => {
     const server = new McpServer({
         name: "ui-protocols-mcp-server",
         version: "1.0.0",
@@ -1148,12 +1149,6 @@ app.get("/health", (_req, res) => {
         apps: ["flights", "hotels", "trading", "kanban", "calculator", "todo"],
     });
 });
-// Start server
-app.listen(PORT, () => {
-    console.log(`[UI Protocols MCP Server] Running at http://localhost:${PORT}/mcp`);
-    console.log(`[Health Check] http://localhost:${PORT}/health`);
-    console.log(`[Apps] Flights, Hotels, Trading, Kanban, Calculator, Todo`);
-});
 // Graceful shutdown
 process.on("SIGINT", async () => {
     console.log("\n[MCP] Shutting down...");
@@ -1168,3 +1163,24 @@ process.on("SIGINT", async () => {
     }
     process.exit(0);
 });
+// ============================================
+// STDIO MODE SUPPORT
+// ============================================
+const runStdioMode = async () => {
+    const server = await getServer();
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+    console.error("[MCP] Running in stdio mode");
+};
+// Check if running in stdio mode (no PORT environment variable)
+if (!process.env.PORT) {
+    runStdioMode();
+}
+else {
+    // HTTP mode (original behavior)
+    app.listen(PORT, () => {
+        console.log(`[UI Protocols MCP Server] Running at http://localhost:${PORT}/mcp`);
+        console.log(`[Health Check] http://localhost:${PORT}/health`);
+        console.log(`[Apps] Flights, Hotels, Trading, Kanban, Calculator, Todo`);
+    });
+}

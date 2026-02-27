@@ -1,16 +1,1 @@
-{
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "esModuleInterop": true,
-    "strict": true,
-    "skipLibCheck": true,
-    "outDir": "./dist",
-    "rootDir": ".",
-    "declaration": true,
-    "resolveJsonModule": true
-  },
-  "include": ["server.ts", "src/**/*.ts"],
-  "exclude": ["node_modules", "dist", "apps"]
-}
+{"compilerOptions": {"target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext", "esModuleInterop": true, "strict": true, "skipLibCheck": true, "outDir": "./dist", "rootDir": ".", "declaration": true, "resolveJsonModule": true}, "include": ["index.ts", "src/**/*.ts"], "exclude": ["node_modules", "dist", "apps", "server.ts", "server_stdio.ts"]}
